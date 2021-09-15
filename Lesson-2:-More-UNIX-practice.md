@@ -6,7 +6,7 @@ Check your current directory with print working directory command: `pwd`:
 
 
 ```bash
-
+pwd
 ```
 
 If you are in your M:Drive, you can stay in this directory. From the Canvas website, Computational Exercise 1 page, there was a file download called "shell-lesson-data.zip". You will need to download that into your M:Drive and unzip it.
@@ -210,6 +210,8 @@ We can check the result by listing the contents of both the `thesis` and `thesis
 ls thesis thesis_backup
 ```
 
+Take a photo of your GitBash shell to show you've made directories.
+
 ### Deleting is Forever
 
 The Unix shell doesn’t have a trash bin that we can recover deleted files from (though most graphical interfaces to Unix do). Instead, when we delete files, they are unhooked from the file system so that their storage space on disk can be recycled. Tools for finding and recovering deleted files do exist, but there’s no guarantee they’ll work in any particular situation, since the computer may recycle the file’s disk space right away.
@@ -245,3 +247,5 @@ ls
 ```
 
 > Note: Removing the files in a directory recursively can be a very dangerous operation.
+
+We will come back to the M:Drive to work with files and learn about Shell Scripting on Friday!
