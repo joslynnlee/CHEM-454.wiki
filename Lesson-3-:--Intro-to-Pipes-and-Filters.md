@@ -1,3 +1,4 @@
+Lesson adapted from ["The Carpentries"](https://software-carpentry.org/lessons/)
 
 ### Introduction
 
