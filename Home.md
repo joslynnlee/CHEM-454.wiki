@@ -11,5 +11,7 @@ Conducted during lecture time but not in our regular computer lab, you will use 
 Lesson 3, 4, 5 - 09/17
 Conducted in our lecture time in an on-campus computer lab, starting in GitBash (Windows) or Terminal (Mac)
 
-Lesson 6 and 7 - Due 09/25
+Lesson 6 - Due 09/25
 Applying our knowledge of writing a short script and executing a script.
+
+Lesson 7 - Due Oct4 
