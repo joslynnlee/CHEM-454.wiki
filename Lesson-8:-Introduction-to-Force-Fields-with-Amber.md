@@ -23,15 +23,15 @@ More information on force fields (http://ambermd.org/AmberModels.php)
 
 ### Starting in Amber
 
-This tutorial is designed to provide an introduction to molecular dynamics (MD) simulations with Amber. It is designed around AMBER Tools v14 and assumes that you have not used Linux or Amber before. It is designed for new users who want to learn about how to run Molecular Dynamics simulations. It does however assume that you have a machine with AmberTools v15, VMD and xmgrace correctly installed.
+This tutorial is designed to provide an introduction to molecular dynamics (MD) simulations with Amber. It is designed around AMBER Tools v14 and assumes that you have not used Linux or Amber before. It is designed for new users who want to learn about how to run Molecular Dynamics simulations. It does however assume that you have a machine with `AmberTools`, `VMD` and `xmgrace` correctly installed.
 
-**sander** is the basic MD engine of Amber. pmemd is the high performance implementation of the MD engine that contains a subset of features of sander. pmemd can also be run with acceleration from graphics processing units (GPU).
+**sander** is the basic MD engine of Amber. `pmemd` is the high performance implementation of the MD engine that contains a subset of features of sander. pmemd can also be run with acceleration from graphics processing units (GPU).
 
-In order to run an MD simulation with sander or pmemd, three key files are needed:
+In order to run an MD simulation with `sander` or `pmemd`, three key files are needed:
 
-parm7 - The file that describes the parameter and topology of the molecules in the system
-rst7 - The file that describes the initial molecular coordinates of the system
-mdin - The file that describes the settings for the Amber MD engine
+* parm7 - The file that describes the parameter and topology of the molecules in the system
+* rst7 - The file that describes the initial molecular coordinates of the system
+* mdin - The file that describes the settings for the Amber MD engine
 
 ### Running Amber
 
