@@ -33,6 +33,8 @@ In order to run an MD simulation with `sander` or `pmemd`, three key files are n
 * rst7 - The file that describes the initial molecular coordinates of the system
 * mdin - The file that describes the settings for the Amber MD engine
 
+Loading AMBER structures is slightly different to how you load a `.pdb` file in other modeling software. There are actually two files: `parm7` and `rst7`. The first file is the `parm7` topology file. This says nothing about the locations of the atoms in a molecule‒it simply defines what each atom is, what it is bonded to, and the parameters for each atom type. The `rst7` file on the other hand simply lists a set of coordinates, but says nothing about the atoms. Thus, we need both these files to load the structure. 
+
 ### Running Amber
 
 1. Open the Terminal (in Mac or Linux).
