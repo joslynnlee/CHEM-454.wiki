@@ -70,7 +70,9 @@ conda env list
 conda activate AmberTools21
 ```
 
-For this first practice, we can build an ![alanine dipeptide](https://github.com/joslynnlee/CHEM-454/blob/main/images-amber-lesson8/Alanine_Dipeptide_2D.png) as an alanine amino acid capped with an acetyl group on the N-terminus and n-methylamide on the C-terminus. 
+For this first practice, we can build an alanine dipeptide as an alanine amino acid capped with an acetyl group on the N-terminus and n-methylamide on the C-terminus. 
+
+![alanine dipeptide](https://github.com/joslynnlee/CHEM-454/blob/main/images-amber-lesson8/Alanine_Dipeptide_2D.png) 
 
 In order to build and solvate this molecule, you will need to start xLEaP. xLEaP has another command line interface and simple molecular graphics for building the system topology and define parameters for the molecules.
 
