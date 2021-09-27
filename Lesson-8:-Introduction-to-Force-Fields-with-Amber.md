@@ -136,6 +136,8 @@ There are many water models available for MD simulations. However, for this tuto
 
 TIP3PBOX specifies the type of water box to solvate with. 10.0 indicates that the molecule should have a buffer of at least 10 Angstroms between alanine dipeptide and the periodic box wall.
 
+[More info on T1P3P](https://docs.lammps.org/Howto_tip3p.html#tip3p-water-model)
+
 ```bash
 > solvatebox foo TIP3PBOX 10.0
 ```
