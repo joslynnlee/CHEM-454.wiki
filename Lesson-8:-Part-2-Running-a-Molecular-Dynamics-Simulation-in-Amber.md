@@ -179,6 +179,7 @@ Your visualization can be restricted to the alanine dipeptide as well.
 14. Change the Selected Atoms to all not water. You can change the drawing method for the molecule to a more interesting model.
 
 15. Change the Drawing Method to Licorice. Alanine dipeptide will look something like this:
+![](https://github.com/joslynnlee/CHEM-454/blob/main/images-amber-md-analysis/Alanine_Dipeptide_Solo.png)
 
 ### Analyze the MD results
 Amber includes a suite of tools to examine and analyze MD trajectories. In this tutorial, we will do a simple analysis with several Amber programs and plot the results. The analysis will primarily be done from the command line in the terminal.
@@ -213,8 +214,12 @@ $ xmgrace summary.ETOT summary.EPTOT summary.EKTOT
 
 In the Alanine dipeptide MD temperature, you will see the linear increase in temperature during heating (0-20 ns). This is followed by the relatively stable temperature fluctuations about 300 K during the production simulation.
 
+![](https://github.com/joslynnlee/CHEM-454/blob/main/images-amber-md-analysis/Alanine_Dipeptide_Temperature.png)
+
 In the Alanine dipeptide MD density, during the 20-80ps, the density equilibrates to approximately 1 g/cm^3. This corresponds to a change in periodic box dimensions as the density of the system converges.
+
+![](https://github.com/joslynnlee/CHEM-454/blob/main/images-amber-md-analysis/Alanine_Dipeptide_Density.png)
 
 In the Alanine dipeptide MD total, potential, and kinetic energy, this plot shows the total system energy which can be decomposed to the total potential energy and the total kinetic energy.
 
-
+![](https://github.com/joslynnlee/CHEM-454/blob/main/images-amber-md-analysis/Alanine_Dipeptide_Energy.png)
