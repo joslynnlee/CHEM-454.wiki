@@ -52,12 +52,23 @@ ls
 ```
 After sander completes, there should be an output file `01_Min.out`, a restart file `01_Min.ncrst`, and a MD info file `01_Min.mdinfo`. You will use the restart file `01_Min.ncrst` for the heating of the system.
 
-In a text editor, open the `01_Min.out` file. you will find the details of your minimization. You should be able to see the system energy ENERGY decrease throughout the minimization.
+In a text editor, open the `01_Min.out` file. you will find the details of your minimization.
+
+***
+Compare the energy between the first step `NSTEP 1` to the last step `NSTEP 2000`. What is the difference?
+
+You should be able to see the system energy ENERGY decrease throughout the minimization. Downstream, you can compare the root-mean-squared deviations (RMSD) to see the difference between the structures.
+
+4. Let's create a `.pdb` file from the `parm7` and `rst7` coordinate files.
+```bash
+$AMBERHOME/bin/ambpdb -p parm7 -c 01_Min.ncrst > 01_Min_.pdb
+```
+You can open this in CHIMERA or PyMol.
 
 ### Run heating MD
 Now, using the restart file from the initial minimization, we will heat the system.
 
-3. Run the heating of alanine dipeptide with sander.
+5. Run the heating of alanine dipeptide with sander.
 
 ```bash
 $AMBERHOME/bin/sander -O -i 02_Heat.in -o 02_Heat.out -p parm7 -c 01_Min.ncrst -r 02_Heat.ncrst -x 02_Heat.nc -inf 02_Heat.mdinfo
@@ -71,14 +82,14 @@ Here is a summary of the command line options for sander:
 
 sander should complete the heating in a moderate amount of time (~ 2.5 mins) depending on your computer specifications.
 
-4. View output files of heating output
+6. View output files of heating output
 
 Some files are compressed and need to be unzipped. The heating output files. 
 `02_Heat.out`
 `02_Heat.ncrst`
 `02_Heat.nc`
 
-5. Open the output file `02_Heat.out` to view the system output. 
+7. Open the output file `02_Heat.out` to view the system output. 
 
 In the `02_Heat.out` file you will find the output from the heating MD. You should be able to see system information including timestep energies, and temperature. For example on the 1000 time step:
 
@@ -111,14 +122,14 @@ Note that the pressure is 0.0 because the barostat (pressure control) is not bei
 ### Run production MD
 Now that minimization and heating are complete. We move on to the actual production MD.
 
-6. Run the production MD of alanine dipeptide with sander.
+8. Run the production MD of alanine dipeptide with sander.
 
 ```bash
 $AMBERHOME/bin/sander -O -i 03_Prod.in -o 03_Prod.out -p parm7 -c 02_Heat.ncrst -r 03_Prod.ncrst -x 03_Prod.nc -inf 03_Prod.info &
 ```
 Note: With the `&` at the end of the command, `sander` now runs in the background
 
-7. Now `sander` is running in the background. It will take some time to run the production MD. You can monitor the status of the production MD. So we will monitor the sander output file to check the status of the run. The Linux program tail will print the end of the output file.
+9. Now `sander` is running in the background. It will take some time to run the production MD. You can monitor the status of the production MD. So we will monitor the sander output file to check the status of the run. The Linux program tail will print the end of the output file.
 
 ```bash
 tail -f 03_Prod.out
@@ -138,7 +149,7 @@ top
 
 It should take a while to complete the simulation [~ 10 minutes].
 
-8. View output files of Production output
+10. View output files of Production output
 
 The production MD output is:
 `03_Prod.out`
@@ -147,13 +158,13 @@ The production MD output is:
 
 Once it's complete open the output file to check that the simulation completed normally.
 
-9. Open the output file `03_Prod.out` with `gedit` to view the output of the MD simulation.
+11. Open the output file `03_Prod.out` with `gedit` to view the output of the MD simulation.
 
 ### Visualize the results
 
 You've now run an MD simulation. In order to visualize the results, we will now use a program called `VMD` (Visual Molecular Dynamics). This is a molecular graphics program that can render molecular structures in 3D. VMD not only loads Protein Database (PDB) structure files, but also MD trajectories from many programs. 
 
-10. To start `VMD`, you must be in your tutorial files in the Tutorial directory, and then run `vmd`.
+12. To start `VMD`, you must be in your tutorial files in the Tutorial directory, and then run `vmd`.
 ```bash
 vmd
 ```
@@ -162,13 +173,13 @@ VMD is a very useful tool to visualize protein, nucleic acid, and other biomolec
 
 However, we would like to visualize the alanine dipeptide trajectory. Now we will load our MD trajectory to look at the dynamics of alanine dipeptide.
 
-11. Create a new molecule with File -> New Molecule...
+13. Create a new molecule with File -> New Molecule...
 
-12. Load files for New Molecule. Then choose the Amber parameter and topology file `parm7`. Set the file type to `AMBER7 Parm`. Click Load.
+14. Load files for New Molecule. Then choose the Amber parameter and topology file `parm7`. Set the file type to `AMBER7 Parm`. Click Load.
 
-13. Load files for `0: parm7`. Then choose the Amber trajectory file `03_Prod.nc`. Set the file type to `NetCDF (AMBER, MMTK)`. Click Load.
+15. Load files for `0: parm7`. Then choose the Amber trajectory file `03_Prod.nc`. Set the file type to `NetCDF (AMBER, MMTK)`. Click Load.
 
-VMD now loads your trajectory to be visualized. The main VMD window can be used to control playback.
+VMD now loads your trajectory to be visualized. The main VMD window can be used to control playback. Move the speed bar to adjust slower and hit the play button. 
 
 You should be able to see the alanine dipeptide molecule as well as the many water molecules in the display. You can rotate, zoom and pan the molecules around the display with the mouse.
 
@@ -176,23 +187,29 @@ Many different visualization options can be changed in the `Graphics -> Represen
 
 Your visualization can be restricted to the alanine dipeptide as well.
 
-14. Change the Selected Atoms to all not water. You can change the drawing method for the molecule to a more interesting model.
+Let's save the Frame 115. On the VMD Main window, there is a box on the lower left corner. Here you can enter 115. This will collect the 3D coordinates of that run. Now click on the Molecule Name in the VMD Window. Right-click to 'Save Coordinates. 
 
-15. Change the Drawing Method to Licorice. Alanine dipeptide will look something like this:
+Next a window will pop-up and you can change `Selected atoms` to all. The `File Type` can be `.PDB`. Be sure to change the Frames First and Last to 115. You will be prompted to name the file.
+
+16. Change the Selected Atoms to all not water. You can change the drawing method for the molecule to a more interesting model.
+
+17. Change the Drawing Method to Licorice. Alanine dipeptide will look something like this:
 ![](https://github.com/joslynnlee/CHEM-454/blob/main/images-amber-md-analysis/Alanine_Dipeptide_Solo.png)
+
+18. Click on the "Molecule" name 
 
 ### Analyze the MD results
 Amber includes a suite of tools to examine and analyze MD trajectories. In this tutorial, we will do a simple analysis with several Amber programs and plot the results. The analysis will primarily be done from the command line in the terminal.
 
 Within your folder, you can create a new directory called `Analysis`.
 
-16. Now we will use an analysis script `process_mdout.perl` to analyze the MD output files. This script will extract the energies, temperature, pressure, density, and volume from the MD output files and save them to individual data files.
+18. Now we will use an analysis script `process_mdout.perl` to analyze the MD output files. This script will extract the energies, temperature, pressure, density, and volume from the MD output files and save them to individual data files.
 
 ```bash
 $AMBERHOME/bin/process_mdout.perl ../02_Heat.out ../03_Prod.out
 ```
 
-17. It is now quite simple to plot the data saved in the output files. We will use a convenient, simple plotting program called `xmgrace` to automatically generate plots for the following MD simulation properties throughout the simulation. We use this for our convenience, but you can use any plotting program of your choice.
+19. It is now quite simple to plot the data saved in the output files. We will use a convenient, simple plotting program called `xmgrace` to automatically generate plots for the following MD simulation properties throughout the simulation. We use this for our convenience, but you can use any plotting program of your choice.
 
 1. MD simulation temperature
 2. MD simulation density
@@ -200,9 +217,9 @@ $AMBERHOME/bin/process_mdout.perl ../02_Heat.out ../03_Prod.out
 
 However, for the MD simulation density, the heating portion of the simulation does not include a density output. You will need to edit the summary.DENSITY file to remove the empty data points for `xmgrace` to work.
 
-18. Use gedit to edit the `summary.DENSITY` file to remove the empty data points (up to 20ps).
+20. Use gedit to edit the `summary.DENSITY` file to remove the empty data points (up to 20ps).
 
-19. Plot these properties through the simulation using the following commands:
+21. Plot these properties through the simulation using the following commands:
 
 ```bash
 $ xmgrace summary.TEMP
