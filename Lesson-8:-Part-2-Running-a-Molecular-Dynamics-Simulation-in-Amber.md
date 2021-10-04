@@ -179,15 +179,15 @@ However, we would like to visualize the alanine dipeptide trajectory. Now we wil
 
 15. Load files for `0: parm7`. Then choose the Amber trajectory file `03_Prod.nc`. Set the file type to `NetCDF (AMBER, MMTK)`. Click Load.
 
-
 ***
-If you are using VMD on Linux you can, for example, type in the terminal
-something like:
+If you are using VMD on Mac, there will be a file format error (Could not read file) when loading the `03_Prod.nc` output. You will need to convert the `.nc` file to a `.dcd` format using the CPPTRAJ program in Amber[Link](http://archive.ambermd.org/201703/0206.html):
 ```
-vmd -parm7 your_topology.prmtop -netcdf your_trajectory.nc
+cpptraj -p parm7 -y 03_Prod.nc -x 03_Prod.dcd
 ```
+You can now load the `0: parm7' trajectory file by choosing the `03_Prod.dcd` file. VMD will read this as a `CHARMM,NAMD,EXPLOR DCD Trajectory` file type. Click Load.
 
-VMD now loads your trajectory to be visualized. The main VMD window can be used to control playback. Move the speed bar to adjust slower and hit the play button. 
+
+16. VMD now loads your trajectory to be visualized. The main VMD window can be used to control playback. Move the speed bar to adjust slower and hit the play button. 
 
 You should be able to see the alanine dipeptide molecule as well as the many water molecules in the display. You can rotate, zoom and pan the molecules around the display with the mouse.
 
@@ -195,44 +195,73 @@ Many different visualization options can be changed in the `Graphics -> Represen
 
 Your visualization can be restricted to the alanine dipeptide as well.
 
-Let's save the Frame 115. On the VMD Main window, there is a box on the lower left corner. Here you can enter 115. This will collect the 3D coordinates of that run. Now click on the Molecule Name in the VMD Window. Right-click to 'Save Coordinates. 
+Let's save the second to the last frame. This will be the final confirmation of the structure. In the VMD Main window, find the value of Frames and subtract 1. You will now find the box on the lower left corner. Here you can enter that value.This will collect the 3D coordinates of that run. 
 
-Next a window will pop-up and you can change `Selected atoms` to all. The `File Type` can be `.PDB`. Be sure to change the Frames First and Last to 115. You will be prompted to name the file.
+Now click on the Molecule Name in the VMD Window. Right-click to 'Save Coordinates. 
 
-16. Change the Selected Atoms to all not water. You can change the drawing method for the molecule to a more interesting model.
+Next a window will pop-up and you can change `Selected atoms` to all. The `File Type` can be `.PDB`. Be sure to change the Frames First and Last to NUMBER ENTERED ABOVE. You will be prompted to name the file.
 
-17. Change the Drawing Method to Licorice. Alanine dipeptide will look something like this:
+17. Change the Selected Atoms to all not water. You can change the drawing method for the molecule to a more interesting model.
+
+18. Change the Drawing Method to Licorice. Alanine dipeptide will look something like this:
 ![](https://github.com/joslynnlee/CHEM-454/blob/main/images-amber-md-analysis/Alanine_Dipeptide_Solo.png)
 
-18. Click on the "Molecule" name 
+19. Click on the "Molecule" name 
 
 ### Analyze the MD results
 Amber includes a suite of tools to examine and analyze MD trajectories. In this tutorial, we will do a simple analysis with several Amber programs and plot the results. The analysis will primarily be done from the command line in the terminal.
 
 Within your folder, you can create a new directory called `Analysis`.
 
-18. Now we will use an analysis script `process_mdout.perl` to analyze the MD output files. This script will extract the energies, temperature, pressure, density, and volume from the MD output files and save them to individual data files.
+20. Now we will use an analysis script `process_mdout.perl` to analyze the MD output files. This script will extract the energies, temperature, pressure, density, and volume from the MD output files and save them to individual data files.
 
 ```bash
 $AMBERHOME/bin/process_mdout.perl ../02_Heat.out ../03_Prod.out
 ```
 
-19. It is now quite simple to plot the data saved in the output files. We will use a convenient, simple plotting program called `xmgrace` to automatically generate plots for the following MD simulation properties throughout the simulation. We use this for our convenience, but you can use any plotting program of your choice.
+### Use cpptraj to analyze the RMSD
 
-1. MD simulation temperature
-2. MD simulation density
-3. MD simulation total, potential, and kinetic energies.
+The root mean squared deviation (RMSD) value is a measurement of how similar a structure's internal atomic coordinates are relative to some reference molecule coordinates. For this example, we will measure how the internal atomic coordinates change relative to the minimized structure. Specifically, we will analyze the alanine atoms (residue 2).
 
-However, for the MD simulation density, the heating portion of the simulation does not include a density output. You will need to edit the summary.DENSITY file to remove the empty data points for `xmgrace` to work.
+To do this analysis, we will use cpptraj, a fairly comprehensive analysis program for processing MD trajectories. This program runs simple user-written scripts that choose what trajectories to load, what analysis to run, and what processed trajectories or structure to save.
 
-20. Use gedit to edit the `summary.DENSITY` file to remove the empty data points (up to 20ps).
+First, we will need to write a simple cpptraj script to do this analysis.
 
-21. Plot these properties through the simulation using the following commands:
+21. Use gedit to create a cpptraj script called rmsd.cpptraj.
+```
+trajin 02_Heat.nc
+trajin 03_Prod.nc
+reference 01_Min.ncrst
+autoimage
+rms reference mass out 02_03.rms time 2.0 :2
+```
 
-```bash
-$ xmgrace summary.TEMP
-$ xmgrace summary.DENSITY
-$ xmgrace summary.ETOT summary.EPTOT summary.EKTOT
+This is a brief summary of the cpptraj script:
+
+| Title | Description |
+| ----------------- | ----------- |
+|trajin 02_Heat.nc |Load the trajectory 02_Heat.nc |
+|reference 01_Min.ncrst |Define the structure 01_Min.ncrst as the reference structure |
+|center :1-3 mass origin |Center the residues 1-3 by mass to the system origin |
+|image origin center |Image the atoms to the origin using the center of mass of the molecule|
+|rms reference mass out 02_03.rms time 2.0 :2 | Calculate the mass weighted RMSD using the reference and output to 02_03.rms |
+
+### Run cpptraj
+
+22. To actually run `cpptraj`, we must run it again from the terminal in the directory where the `parm7`, `nc`, and reference `ncrst` file is located.
+
+```
+$AMBERHOME/bin/cpptraj -p parm7 -i rmsd.cpptraj &> cpptraj.log
+```
+
+23. Now our RMSD data is stored in the file `02_03.rms.` Dr. Lee will plot the RMSD with xmgrace and have you investigate the output for deeper analysis.
+
+24. It is now quite simple to plot the data saved in the output files. A simple plotting program called `xmgrace` to automatically generate plots for the following MD simulation properties throughout the simulation. We use this for our convenience and the plots are found below for:
+
+MD simulation temperature
+MD simulation density
+MD simulation total, potential, and kinetic energies.
+
 ```
 
 ### Analysis data files
