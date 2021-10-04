@@ -262,8 +262,6 @@ MD simulation temperature
 MD simulation density
 MD simulation total, potential, and kinetic energies.
 
-```
-
 ### Analysis data files
 
 In the Alanine dipeptide MD temperature, you will see the linear increase in temperature during heating (0-20 ns). This is followed by the relatively stable temperature fluctuations about 300 K during the production simulation.
