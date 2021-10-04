@@ -179,6 +179,14 @@ However, we would like to visualize the alanine dipeptide trajectory. Now we wil
 
 15. Load files for `0: parm7`. Then choose the Amber trajectory file `03_Prod.nc`. Set the file type to `NetCDF (AMBER, MMTK)`. Click Load.
 
+
+***
+If you are using VMD on Linux you can, for example, type in the terminal
+something like:
+```
+vmd -parm7 your_topology.prmtop -netcdf your_trajectory.nc
+```
+
 VMD now loads your trajectory to be visualized. The main VMD window can be used to control playback. Move the speed bar to adjust slower and hit the play button. 
 
 You should be able to see the alanine dipeptide molecule as well as the many water molecules in the display. You can rotate, zoom and pan the molecules around the display with the mouse.
