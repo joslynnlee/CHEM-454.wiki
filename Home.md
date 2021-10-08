@@ -18,4 +18,6 @@ Lesson 7 - Creating small structures due Oct 4th
 
 Lesson 8 - In class setting up files to perform Amber force field calculations - no submission
 
-Lesson 9 - Continue to run Molecular Dynamics (MD) simulation using force field - submission due Oct 8th
+Lesson 8 - Continue to run Molecular Dynamics (MD) simulation using force field - no submission
+
+Lesson 9 - Gaussian and Slater Orbitals Case Study
