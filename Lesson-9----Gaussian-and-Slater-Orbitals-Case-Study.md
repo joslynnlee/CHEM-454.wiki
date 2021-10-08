@@ -29,13 +29,17 @@ For this, the Gaussian function is accurately describing the molecule. The defin
 r is the length of the electron position vector r and α is a real parameter. The parameter α may be taken from tables of atomic orbital basis sets, which are often contained in quantum chemical computer programs, or can be downloaded from the web. Here for Hydrogen, the α = 0.4166
 
 ### Interpreting the plot of radius verses Gaussian
-The x-axis is the radius distance. r=0 is the nucleus. The Gaussian function becomes flat at the top and at larger values of r=3, the values fall off.
+The x-axis is the radius distance. r=0 is the nucleus. The Gaussian function becomes flat at the top and at larger values of r=3, the values fall off. Remember the y-axis is the function of the radius.
 
-For Part 2: Instead of 'Gaussian Order Form' link go to: https://www.basissetexchange.org/
 
-Go through to Part 3 of this exercise.
+### For Part 2
 
-Here will be questions to think about:
+Instead of 'Gaussian Order Form' link go to: https://www.basissetexchange.org/
 
-What is due?
-From Study 1: Plot of radius vs Gaussian.
+You will need to click on the hydrogen atom on the periodic table. Then you will select `STO-3G` from the list. Then in the Download Basis Set, you can select Gaussian or NWChem format. Then click on 'Get Basis Set'.
+
+This is a basis set for hydrogen. The left list is alpha values, and the right list is coefficients which will be used to sum up the three gaussians.
+
+### Questions to think about and what is due?
+
+To be updated
