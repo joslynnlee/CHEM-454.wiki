@@ -1,4 +1,28 @@
+### Background
+We can first start with the Bohr model which looks at electrons as fixed orbits moving at a constant radius around the nucleus. But we know that electrons do not move in fixed orbits but rather random paths. We cannot know the individual location and movements of certain electrons but we can see where they spend a percentage of their time. An orbital is a probability of the presence of an electron at a given place and time. The use of atomic orbitals allows us to interpret molecular properties and charge distributions in terms of atomic properties and charges
+
+Orbital representations can be classified as STO and GTO. Both of these representations are functions of
+the radius.
+
+Slater type orbitals (STO)
+<a href="https://www.codecogs.com/eqnedit.php?latex=(\frac{\zeta^{3}}{\pi})^{0.5}e^{-\zeta{r}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?(\frac{\zeta^{3}}{\pi})^{0.5}e^{-\zeta{r}}" title="(\frac{\zeta^{3}}{\pi})^{0.5}e^{-\zeta{r}}" /></a>
+
+In lecture we saw the contribution of α, typo should have been ζ which is a constant related to the width of the orbital or we can also think of the effective charge of the nucleus.
+
+Gaussian type orbitals (GTO)
+<a href="https://www.codecogs.com/eqnedit.php?latex=(\frac{2\alpha&space;}{\pi})^{0.75}e^{-\alpha{r^{2}}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?(\frac{2\alpha&space;}{\pi})^{0.75}e^{-\alpha{r^{2}}}" title="(\frac{2\alpha }{\pi})^{0.75}e^{-\alpha{r^{2}}}" /></a>
+
+### Today's Practice
 Let's go to the website: http://shodor.org/succeed-1.0/programs/compchem98/labs/sto/
+
+For Section 1:
+For this, the Gaussian function is accurately describing the molecule. The defining characteristic of Gaussian type orbital is its radial part:
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=e^{-\alpha{r^{2}}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?e^{-\alpha{r^{2}}}" title="e^{-\alpha{r^{2}}}" /></a>
+
+r is the length of the electron position vector r and α is a real parameter. The parameter α may be taken from tables of atomic orbital basis sets, which are often contained in quantum chemical computer programs, or can be downloaded from the web. Here for Hydrogen, the α = 0.4166
+
+
 
 For Part 2: Instead of 'Gaussian Order Form' link go to: https://www.basissetexchange.org/
 
@@ -7,7 +31,4 @@ Go through to Part 3 of this exercise.
 Here will be questions to think about:
 
 What is due?
-Plot of radius vs Gaussian.
-For this, the Gaussian function is accurately describing the molecule.
-
-<a href="https://www.codecogs.com/eqnedit.php?latex=e^{-\alpha{r^{2}}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?e^{-\alpha{r^{2}}}" title="e^{-\alpha{r^{2}}}" /></a>
+From Study 1: Plot of radius vs Gaussian.
