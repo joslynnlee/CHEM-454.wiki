@@ -6,7 +6,7 @@ the radius.
 
 Slater type orbitals (STO)
 
-<a href="https://www.codecogs.com/eqnedit.php?latex=(\frac{\zeta^{3}}{\pi})^{0.5}e^{-\zeta{r}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?(\frac{\zeta^{3}}{\pi})^{0.5}e^{-\zeta{r}}" title="(\frac{\zeta^{3}}{\pi})^{0.5}e^{-\zeta{r}}" /></a>
+<a href="https://www.codecogs.com/eqnedit.php?latex=(\frac{\2\zeta&space;}{\pi})^{0.5}e^{-\zeta{r}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?(\frac{\2\zeta&space;}{\pi})^{0.5}e^{-\zeta{r}}" title="(\frac{\2\zeta }{\pi})^{0.5}e^{-\zeta{r}}" /></a>
 
 In lecture we saw the contribution of alpha (α), its a typo that should have been zeta, ζ which is a constant related to the width of the orbital or we can also think of the effective charge of the nucleus for STOs.
 
