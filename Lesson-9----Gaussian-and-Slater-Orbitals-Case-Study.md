@@ -60,7 +60,9 @@ For the 'g1', 'g2' and 'g3' use the following equation with the alpha from the B
 Once you have the 'g1', 'g2' and 'g3', these are the three gaussians. The way of combining them is called "Linear Combination of Atomic Orbitals" (LCAO). The other list of numbers in the basis set are coefficients for adding up the three gaussians. They are used in the following equation:
 
 d1: coefficient for alpha 1 = gaussian 1
+
 d2: coefficient for alpha 2 = gaussian 2
+
 d3: coefficient for alpha 3 = gaussian 3
 
 LCAO = d1g1 + d2g2 + d3g3
